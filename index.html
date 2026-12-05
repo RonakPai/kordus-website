@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kordus — Custom Micro-Models for Document Extraction</title>
+  <meta name="description" content="Kordus sits right after your document parser and compiles custom micro-models for each customer, payer, or document type—getting you to 99%+ schema accuracy without prompt whack-a-mole.">
+  <meta property="og:title" content="Kordus — Custom Micro-Models for Document Extraction">
+  <meta property="og:description" content="Dedicated custom micro-models for each customer, payer, or document type—beating frontier prompts without cross-customer regressions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kordus.ai">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="wordmark">Kordus</a>
+      <a href="mailto:ronak@kordus.ai?subject=Interested%20in%20Kordus" class="nav-link">ronak@kordus.ai</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Custom Micro-Models for Structured Extraction</p>
+        <h1>99%+ schema accuracy without prompt whack-a-mole.</h1>
+        <p class="lead">
+          Kordus sits right after your document parser and compiles dedicated micro-models for each customer, payer, or document type—reaching accuracy frontier prompts can't, without cross-customer regressions.
+        </p>
+        <div class="cta-row">
+          <a href="mailto:ronak@kordus.ai?subject=Interested%20in%20Kordus" class="btn-primary">Get in touch &rarr;</a>
+          <a href="#how-it-works" class="btn-secondary">How it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-label">The Problem</p>
+        <h2>Prompts get you to 85%. Production breaks on the long tail.</h2>
+        <div class="prose">
+          <p>
+            Turning PDFs into text is largely solved with tools like Reducto, Textract, or vision models—and a single frontier prompt gets you to ~85–90% accuracy on day one.
+          </p>
+          <p>
+            The wall hits when you scale across dozens of customers, payers, lenders, or ERP templates. Every slice has its own quirky fields, implicit business logic, and edge cases. Stuffing 30 exceptions into a massive prompt dilutes attention on long documents and triggers endless whack-a-mole: fixing an edge case for Customer A silently breaks Customer B.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <p class="section-label">How Kordus Works</p>
+        <h2>One specialized model per slice, not one bloated prompt.</h2>
+        <div class="grid">
+          <div class="card">
+            <span class="step-num">01</span>
+            <h3>Plug in post-OCR</h3>
+            <p>Drop Kordus directly after your existing parser (Reducto, Textract, Gemini Vision, LlamaParse) where parsed text and tables map into strict schemas.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">02</span>
+            <h3>Compile custom micro-models</h3>
+            <p>We compile your schema, domain rules, and edge-case corrections into lightweight, dedicated models—one per customer, payer, or document type.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">03</span>
+            <h3>Improve in isolation</h3>
+            <p>Corrections from your review queue make that specific slice smarter immediately, with zero risk of regressing any other customer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-label">Built For</p>
+        <h2>High-stakes, document-heavy workflows.</h2>
+        <p class="section-intro">
+          Designed for AI teams dealing with long-tail schema fragmentation across hundreds of external counterparties or bespoke customer templates:
+        </p>
+        <ul class="pill-list">
+          <li>Healthcare RCM &amp; Claims</li>
+          <li>Commercial Banking &amp; Lending</li>
+          <li>Insurance &amp; Underwriting</li>
+          <li>Audit, Accounting &amp; Compliance</li>
+          <li>Industrial &amp; ERP Workflows</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-label">Vision</p>
+        <h2>The specialization layer for enterprise AI.</h2>
+        <div class="prose">
+          <p>
+            Traditional fine-tuning only made economic sense for massive, uniform workloads—not per-customer slices. Kordus inverts those unit economics, spinning up and maintaining thousands of specialized micro-models with near-zero marginal overhead. Starting with structured document extraction, we're turning brittle prompts into high-reliability custom models across enterprise workflows.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="container">
+        <h2>Interested in trying Kordus?</h2>
+        <p class="lead-sm">
+          If you're hitting an accuracy ceiling on customer-specific schemas—or just want to chat—send a note directly.
+        </p>
+        <div class="cta-row">
+          <a href="mailto:ronak@kordus.ai?subject=Interested%20in%20Kordus" class="btn-primary">Email ronak@kordus.ai &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Kordus</span>
+      <a href="mailto:ronak@kordus.ai">ronak@kordus.ai</a>
+    </div>
+  </footer>
+</body>
+</html>
