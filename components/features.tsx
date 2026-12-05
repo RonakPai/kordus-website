@@ -1,13 +1,45 @@
 import Image from "next/image";
 import BlurredShapeGray from "@/public/images/blurred-shape-gray.svg";
 import BlurredShape from "@/public/images/blurred-shape.svg";
-import FeaturesImage from "@/public/images/features.png";
+
+const useCases = [
+  {
+    title: "Complex Data Extraction",
+    description:
+      "Pull reliable information from messy documents, records, and reports where general-purpose models routinely miss edge cases.",
+  },
+  {
+    title: "Classification & Routing",
+    description:
+      "Categorize claims, transactions, support requests, and operational events using each customer's exact taxonomy and rules.",
+  },
+  {
+    title: "Domain Summarization",
+    description:
+      "Generate consistent, accurate summaries that follow strict industry terminology, compliance standards, and client preferences.",
+  },
+  {
+    title: "Data Transformation",
+    description:
+      "Convert unstructured operational inputs into clean, consistent formats tailored to each enterprise customer's internal systems.",
+  },
+  {
+    title: "Policy & Compliance Review",
+    description:
+      "Apply nuanced, company-specific guidelines and exception handling reliably across high-stakes financial, healthcare, and legal workflows.",
+  },
+  {
+    title: "Per-Customer Specialization",
+    description:
+      "Spin up dedicated, isolated models for every enterprise customer you onboard—delivering bespoke accuracy at software scale.",
+  },
+];
 
 export default function Features() {
   return (
-    <section id="why-kordus" className="relative">
+    <section id="use-cases" className="relative py-16 md:py-24">
       <div
-        className="pointer-events-none absolute left-1/2 top-0 -z-10 -mt-20 -translate-x-1/2"
+        className="pointer-events-none absolute top-0 left-1/2 -z-10 -mt-20 -translate-x-1/2"
         aria-hidden="true"
       >
         <Image
@@ -15,7 +47,7 @@ export default function Features() {
           src={BlurredShapeGray}
           width={760}
           height={668}
-          alt="Blurred shape"
+          alt=""
         />
       </div>
       <div
@@ -27,170 +59,43 @@ export default function Features() {
           src={BlurredShape}
           width={760}
           height={668}
-          alt="Blurred shape"
+          alt=""
         />
       </div>
+
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="border-t py-12 [border-image:linear-gradient(to_right,transparent,--theme(--color-slate-400/.25),transparent)1] md:py-20">
+        <div className="border-t border-white/10 pt-16 md:pt-20">
           {/* Section header */}
-          <div className="mx-auto max-w-3xl pb-4 text-center md:pb-12">
-            <div className="inline-flex items-center gap-3 pb-3 before:h-px before:w-8 before:bg-linear-to-r before:from-transparent before:to-indigo-200/50 after:h-px after:w-8 after:bg-linear-to-l after:from-transparent after:to-indigo-200/50">
-              <span className="inline-flex bg-linear-to-r from-indigo-500 to-indigo-200 bg-clip-text text-transparent">
-                Why Kordus
-              </span>
-            </div>
-            <h2 className="animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color-indigo-300),var(--color-gray-200))] bg-[length:200%_auto] bg-clip-text pb-4 font-nacelle text-3xl font-semibold text-transparent md:text-4xl">
-              Built for the long tail of enterprise schemas
+          <div className="mx-auto max-w-3xl pb-12 text-center md:pb-16">
+            <p className="mb-3 text-sm font-medium text-indigo-400">
+              Use Cases
+            </p>
+            <h2 className="bg-linear-to-b from-white to-indigo-200 bg-clip-text pb-4 font-nacelle text-3xl font-semibold text-transparent md:text-4xl">
+              Built for teams where accuracy actually matters
             </h2>
-            <p className="text-lg text-indigo-200/65">
-              Vertical AI companies don&apos;t have one workload—they have 500
-              small variations. Kordus inverts the unit economics of custom
-              models so every customer slice gets its own specialized weights.
+            <p className="text-lg text-gray-300">
+              Wherever off-the-shelf AI models hit an accuracy ceiling, Kordus
+              builds specialized custom models that get the job done right every
+              time.
             </p>
           </div>
-          <div className="flex justify-center pb-4 md:pb-12" data-aos="fade-up">
-            <Image
-              className="max-w-none"
-              src={FeaturesImage}
-              width={1104}
-              height={384}
-              alt="Kordus micro-model architecture"
-            />
-          </div>
-          {/* Items */}
-          <div className="mx-auto grid max-w-sm gap-12 sm:max-w-none sm:grid-cols-2 md:gap-x-14 md:gap-y-16 lg:grid-cols-3">
-            <article>
-              <svg
-                className="mb-3 fill-indigo-500"
-                xmlns="http://www.w3.org/2000/svg"
-                width={24}
-                height={24}
+
+          {/* Grid */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {useCases.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-2xl border border-white/10 bg-gray-900/50 p-6 transition hover:border-indigo-400/35"
               >
-                <path d="M0 0h14v17H0V0Zm2 2v13h10V2H2Z" />
-                <path
-                  fillOpacity=".48"
-                  d="m16.295 5.393 7.528 2.034-4.436 16.412L5.87 20.185l.522-1.93 11.585 3.132 3.392-12.55-5.597-1.514.522-1.93Z"
-                />
-              </svg>
-              <h3 className="mb-1 font-nacelle text-[1rem] font-semibold text-gray-200">
-                Escape prompt bloat
-              </h3>
-              <p className="text-indigo-200/65">
-                Stop cramming dozens of tenant-specific exceptions into giant
-                prompts that dilute attention on long documents and stall
-                engineering velocity.
-              </p>
-            </article>
-            <article>
-              <svg
-                className="mb-3 fill-indigo-500"
-                xmlns="http://www.w3.org/2000/svg"
-                width={24}
-                height={24}
-              >
-                <path fillOpacity=".48" d="M7 8V0H5v8h2Zm12 16v-4h-2v4h2Z" />
-                <path d="M19 6H0v2h17v8H7v-6H5v8h19v-2h-5V6Z" />
-              </svg>
-              <h3 className="mb-1 font-nacelle text-[1rem] font-semibold text-gray-200">
-                Near-zero marginal overhead
-              </h3>
-              <p className="text-indigo-200/65">
-                Traditional fine-tuning only worked for massive uniform
-                workloads. Kordus compiles and serves thousands of micro-models
-                economically.
-              </p>
-            </article>
-            <article>
-              <svg
-                className="mb-3 fill-indigo-500"
-                xmlns="http://www.w3.org/2000/svg"
-                width={24}
-                height={24}
-              >
-                <path d="M23.414 6 18 .586 16.586 2l3 3H7a6 6 0 0 0-6 6h2a4 4 0 0 1 4-4h12.586l-3 3L18 11.414 23.414 6Z" />
-                <path
-                  fillOpacity=".48"
-                  d="M13.01 12.508a2.5 2.5 0 0 0-3.502.482L1.797 23.16.203 21.952l7.71-10.17a4.5 4.5 0 1 1 7.172 5.437l-4.84 6.386-1.594-1.209 4.841-6.385a2.5 2.5 0 0 0-.482-3.503Z"
-                />
-              </svg>
-              <h3 className="mb-1 font-nacelle text-[1rem] font-semibold text-gray-200">
-                Supply-side fragmentation
-              </h3>
-              <p className="text-indigo-200/65">
-                Ingest messy documents from hundreds of external counterparties:
-                healthcare payer EOBs, insurance loss runs, bank statements, and
-                rent rolls.
-              </p>
-            </article>
-            <article>
-              <svg
-                className="mb-3 fill-indigo-500"
-                xmlns="http://www.w3.org/2000/svg"
-                width={24}
-                height={24}
-              >
-                <path
-                  fillOpacity=".48"
-                  d="m3.031 9.05-.593-.805 1.609-1.187.594.804a6.966 6.966 0 0 1 0 8.276l-.594.805-1.61-1.188.594-.805a4.966 4.966 0 0 0 0-5.9Z"
-                />
-                <path d="m7.456 6.676-.535-.845 1.69-1.07.534.844a11.944 11.944 0 0 1 0 12.789l-.535.845-1.69-1.071.536-.845a9.944 9.944 0 0 0 0-10.647Z" />
-                <path
-                  d="m11.888 4.35-.514-.858 1.717-1.027.513.858a16.9 16.9 0 0 1 2.4 8.677 16.9 16.9 0 0 1-2.4 8.676l-.513.859-1.717-1.028.514-.858A14.9 14.9 0 0 0 14.003 12a14.9 14.9 0 0 0-2.115-7.65Z"
-                  opacity=".48"
-                />
-                <path d="m16.321 2-.5-.866 1.733-1 .5.866A22 22 0 0 1 21 12c0 3.852-1.017 7.636-2.948 10.97l-.502.865-1.73-1.003.501-.865A19.878 19.878 0 0 0 19 12a20 20 0 0 0-2.679-10Z" />
-              </svg>
-              <h3 className="mb-1 font-nacelle text-[1rem] font-semibold text-gray-200">
-                Demand-side fragmentation
-              </h3>
-              <p className="text-indigo-200/65">
-                Map operational inputs into bespoke enterprise output templates,
-                audit working papers, and custom ERP imports for each customer.
-              </p>
-            </article>
-            <article>
-              <svg
-                className="mb-3 fill-indigo-500"
-                xmlns="http://www.w3.org/2000/svg"
-                width={24}
-                height={24}
-              >
-                <path
-                  fillOpacity=".48"
-                  d="M12 8.8a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z"
-                />
-                <path d="m7.454 2.891.891-.454L7.437.655l-.891.454a12 12 0 0 0 0 21.382l.89.454.91-1.781-.892-.455a10 10 0 0 1 0-17.818ZM17.456 1.11l-.891-.454-.909 1.782.891.454a10 10 0 0 1 0 17.819l-.89.454.908 1.781.89-.454a12 12 0 0 0 0-21.382Z" />
-              </svg>
-              <h3 className="mb-1 font-nacelle text-[1rem] font-semibold text-gray-200">
-                Closed-loop HITL learning
-              </h3>
-              <p className="text-indigo-200/65">
-                Turn edits from your human-in-the-loop review queue directly
-                into higher accuracy on the exact schema slice that needs it.
-              </p>
-            </article>
-            <article>
-              <svg
-                className="mb-3 fill-indigo-500"
-                xmlns="http://www.w3.org/2000/svg"
-                width={24}
-                height={24}
-              >
-                <path
-                  fillOpacity=".48"
-                  d="M19 8h5v2h-5V8Zm-4 5h9v2h-9v-2Zm9 5H11v2h13v-2Z"
-                />
-                <path d="M19.406 3.844 6.083 20.497.586 15 2 13.586l3.917 3.917L17.844 2.595l1.562 1.25Z" />
-              </svg>
-              <h3 className="mb-1 font-nacelle text-[1rem] font-semibold text-gray-200">
-                Enterprise specialization layer
-              </h3>
-              <p className="text-indigo-200/65">
-                Starting with post-OCR structured extraction and expanding to
-                domain-specific classification, summarization, and data
-                transformation.
-              </p>
-            </article>
+                <div className="mb-3 h-2 w-2 rounded-full bg-indigo-400" />
+                <h3 className="mb-2 font-nacelle text-lg font-semibold text-white">
+                  {item.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-gray-300">
+                  {item.description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </div>

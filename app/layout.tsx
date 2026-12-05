@@ -39,9 +39,9 @@ const nacelle = localFont({
 });
 
 export const metadata = {
-  title: "Kordus — Custom Micro-Models for Document Extraction",
+  title: "Kordus — Custom AI Models Built for 99%+ Accuracy",
   description:
-    "Kordus sits right after your document parser and compiles dedicated custom micro-models for each customer, payer, or document type—getting you to 99%+ schema accuracy without prompt whack-a-mole.",
+    "General-purpose AI models struggle on specialized business workflows. Kordus automatically builds dedicated custom AI models tailored to your exact tasks, customers, and rules—delivering 99%+ accuracy in production.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -55,7 +55,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${inter.variable} ${nacelle.variable} bg-gray-950 font-inter text-base text-gray-200 antialiased`}
+        className={`${inter.variable} ${nacelle.variable} overflow-x-hidden bg-gray-950 font-inter text-base text-gray-200 antialiased`}
       >
         <div className="flex min-h-screen flex-col overflow-hidden supports-[overflow:clip]:overflow-clip">
           <Header />

@@ -1,114 +1,176 @@
-import Image from "next/image";
-import WorflowImg01 from "@/public/images/workflow-01.png";
-import WorflowImg02 from "@/public/images/workflow-02.png";
-import WorflowImg03 from "@/public/images/workflow-03.png";
-import Spotlight from "@/components/spotlight";
-
 export default function Workflows() {
   return (
-    <section id="how-it-works">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="pb-12 md:pb-20">
-          {/* Section header */}
-          <div className="mx-auto max-w-3xl pb-12 text-center md:pb-20">
-            <div className="inline-flex items-center gap-3 pb-3 before:h-px before:w-8 before:bg-linear-to-r before:from-transparent before:to-indigo-200/50 after:h-px after:w-8 after:bg-linear-to-l after:from-transparent after:to-indigo-200/50">
-              <span className="inline-flex bg-linear-to-r from-indigo-500 to-indigo-200 bg-clip-text text-transparent">
-                How Kordus Works
-              </span>
+    <>
+      {/* Problem vs Solution Comparison */}
+      <section id="problem" className="relative py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="border-t border-white/10 pt-16 md:pt-20">
+            <div className="mx-auto max-w-3xl pb-12 text-center md:pb-16">
+              <p className="mb-3 text-sm font-medium text-indigo-400">
+                Why Kordus
+              </p>
+              <h2 className="bg-linear-to-b from-white to-indigo-200 bg-clip-text pb-4 font-nacelle text-3xl font-semibold text-transparent md:text-4xl">
+                General-purpose models fall short on specialized work
+              </h2>
+              <p className="text-lg text-gray-300">
+                Off-the-shelf AI models are built to be generalists, so they
+                make costly mistakes on real-world business tasks where every
+                customer, workflow, and edge case has its own rules.
+              </p>
             </div>
-            <h2 className="animate-[gradient_6s_linear_infinite] bg-[linear-gradient(to_right,var(--color-gray-200),var(--color-indigo-200),var(--color-gray-50),var(--color-indigo-300),var(--color-gray-200))] bg-[length:200%_auto] bg-clip-text pb-4 font-nacelle text-3xl font-semibold text-transparent md:text-4xl">
-              One specialized model per slice, not one bloated prompt
-            </h2>
-            <p className="text-lg text-indigo-200/65">
-              A single frontier prompt gets you to ~85–90% on day one. When you
-              scale across dozens of customers, payers, or ERP templates,
-              stuffing exceptions into one prompt breaks down. Kordus replaces
-              brittle prompts with isolated custom models.
-            </p>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              {/* Old Way */}
+              <div className="rounded-2xl border border-white/10 bg-gray-900/50 p-7 md:p-8">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-rose-500/25 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-300">
+                  Off-the-Shelf AI · One-Size-Fits-All
+                </div>
+                <h3 className="mb-5 font-nacelle text-xl font-semibold text-white">
+                  Unreliable accuracy and constant prompt babysitting
+                </h3>
+                <ul className="space-y-3.5 text-sm leading-relaxed text-gray-300">
+                  <li className="flex items-start gap-3">
+                    <span className="mt-0.5 text-rose-400">&#x2715;</span>
+                    <span>
+                      General models miss nuanced domain rules and edge cases in
+                      production.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="mt-0.5 text-rose-400">&#x2715;</span>
+                    <span>
+                      Stuffing dozens of exceptions into massive prompts
+                      degrades quality and reliability.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="mt-0.5 text-rose-400">&#x2715;</span>
+                    <span>
+                      Fixing an error for one customer silently breaks
+                      performance for another.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="mt-0.5 text-rose-400">&#x2715;</span>
+                    <span>
+                      Traditional fine-tuning is too slow, expensive, and
+                      data-hungry to maintain per customer.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* With Kordus */}
+              <div className="rounded-2xl border border-indigo-400/35 bg-linear-to-b from-indigo-950/40 to-gray-900/60 p-7 shadow-lg shadow-indigo-500/5 md:p-8">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                  With Kordus · Dedicated Custom Models
+                </div>
+                <h3 className="mb-5 font-nacelle text-xl font-semibold text-white">
+                  99%+ accuracy tailored to every workflow
+                </h3>
+                <ul className="space-y-3.5 text-sm leading-relaxed text-gray-200">
+                  <li className="flex items-start gap-3">
+                    <span className="mt-0.5 text-emerald-400">&#x2713;</span>
+                    <span>
+                      Automatically builds a dedicated custom model for each
+                      customer, domain, or task.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="mt-0.5 text-emerald-400">&#x2713;</span>
+                    <span>
+                      Encodes your exact business logic and edge cases directly
+                      into the model weights.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="mt-0.5 text-emerald-400">&#x2713;</span>
+                    <span>
+                      Every model is isolated—improving one customer never
+                      regresses another.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="mt-0.5 text-emerald-400">&#x2713;</span>
+                    <span>
+                      Economical to spin up and serve thousands of specialized
+                      models without an ML team.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
-          {/* Spotlight items */}
-          <Spotlight className="group mx-auto grid max-w-sm items-start gap-6 lg:max-w-none lg:grid-cols-3">
-            {/* Card 1 */}
-            <div className="group/card relative h-full overflow-hidden rounded-2xl bg-gray-800 p-px before:pointer-events-none before:absolute before:-left-40 before:-top-40 before:z-10 before:h-80 before:w-80 before:translate-x-[var(--mouse-x)] before:translate-y-[var(--mouse-y)] before:rounded-full before:bg-indigo-500/80 before:opacity-0 before:blur-3xl before:transition-opacity before:duration-500 after:pointer-events-none after:absolute after:-left-48 after:-top-48 after:z-30 after:h-64 after:w-64 after:translate-x-[var(--mouse-x)] after:translate-y-[var(--mouse-y)] after:rounded-full after:bg-indigo-500 after:opacity-0 after:blur-3xl after:transition-opacity after:duration-500 hover:after:opacity-20 group-hover:before:opacity-100">
-              <div className="relative z-20 h-full overflow-hidden rounded-[inherit] bg-gray-950 after:absolute after:inset-0 after:bg-linear-to-br after:from-gray-900/50 after:via-gray-800/25 after:to-gray-900/50">
-                <Image
-                  className="inline-flex"
-                  src={WorflowImg01}
-                  width={350}
-                  height={288}
-                  alt="Post-OCR Integration"
-                />
-                <div className="p-6">
-                  <div className="mb-3">
-                    <span className="btn-sm relative rounded-full bg-gray-800/40 px-2.5 py-0.5 text-xs font-normal before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-transparent before:[background:linear-gradient(to_bottom,--theme(--color-gray-700/.15),--theme(--color-gray-700/.5))_border-box] before:[mask-composite:exclude_!important] before:[mask:linear-gradient(white_0_0)_padding-box,_linear-gradient(white_0_0)]">
-                      <span className="bg-linear-to-r from-indigo-500 to-indigo-200 bg-clip-text text-transparent">
-                        01 · Plug in post-OCR
-                      </span>
-                    </span>
-                  </div>
-                  <p className="text-indigo-200/65">
-                    Drop Kordus directly after Reducto, Textract, Gemini Vision,
-                    or LlamaParse—right where parsed text and tables map into
-                    strict schemas.
-                  </p>
-                </div>
-              </div>
-            </div>
-            {/* Card 2 */}
-            <div className="group/card relative h-full overflow-hidden rounded-2xl bg-gray-800 p-px before:pointer-events-none before:absolute before:-left-40 before:-top-40 before:z-10 before:h-80 before:w-80 before:translate-x-[var(--mouse-x)] before:translate-y-[var(--mouse-y)] before:rounded-full before:bg-indigo-500/80 before:opacity-0 before:blur-3xl before:transition-opacity before:duration-500 after:pointer-events-none after:absolute after:-left-48 after:-top-48 after:z-30 after:h-64 after:w-64 after:translate-x-[var(--mouse-x)] after:translate-y-[var(--mouse-y)] after:rounded-full after:bg-indigo-500 after:opacity-0 after:blur-3xl after:transition-opacity after:duration-500 hover:after:opacity-20 group-hover:before:opacity-100">
-              <div className="relative z-20 h-full overflow-hidden rounded-[inherit] bg-gray-950 after:absolute after:inset-0 after:bg-linear-to-br after:from-gray-900/50 after:via-gray-800/25 after:to-gray-900/50">
-                <Image
-                  className="inline-flex"
-                  src={WorflowImg02}
-                  width={350}
-                  height={288}
-                  alt="Compile Custom Micro-Models"
-                />
-                <div className="p-6">
-                  <div className="mb-3">
-                    <span className="btn-sm relative rounded-full bg-gray-800/40 px-2.5 py-0.5 text-xs font-normal before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-transparent before:[background:linear-gradient(to_bottom,--theme(--color-gray-700/.15),--theme(--color-gray-700/.5))_border-box] before:[mask-composite:exclude_!important] before:[mask:linear-gradient(white_0_0)_padding-box,_linear-gradient(white_0_0)]">
-                      <span className="bg-linear-to-r from-indigo-500 to-indigo-200 bg-clip-text text-transparent">
-                        02 · Compile per-slice models
-                      </span>
-                    </span>
-                  </div>
-                  <p className="text-indigo-200/65">
-                    We compile your schema, domain rules, and edge-case
-                    corrections into ultra-lightweight LoRA micro-models—one per
-                    customer, payer, or document type.
-                  </p>
-                </div>
-              </div>
-            </div>
-            {/* Card 3 */}
-            <div className="group/card relative h-full overflow-hidden rounded-2xl bg-gray-800 p-px before:pointer-events-none before:absolute before:-left-40 before:-top-40 before:z-10 before:h-80 before:w-80 before:translate-x-[var(--mouse-x)] before:translate-y-[var(--mouse-y)] before:rounded-full before:bg-indigo-500/80 before:opacity-0 before:blur-3xl before:transition-opacity before:duration-500 after:pointer-events-none after:absolute after:-left-48 after:-top-48 after:z-30 after:h-64 after:w-64 after:translate-x-[var(--mouse-x)] after:translate-y-[var(--mouse-y)] after:rounded-full after:bg-indigo-500 after:opacity-0 after:blur-3xl after:transition-opacity after:duration-500 hover:after:opacity-20 group-hover:before:opacity-100">
-              <div className="relative z-20 h-full overflow-hidden rounded-[inherit] bg-gray-950 after:absolute after:inset-0 after:bg-linear-to-br after:from-gray-900/50 after:via-gray-800/25 after:to-gray-900/50">
-                <Image
-                  className="inline-flex"
-                  src={WorflowImg03}
-                  width={350}
-                  height={288}
-                  alt="Improve Without Regressions"
-                />
-                <div className="p-6">
-                  <div className="mb-3">
-                    <span className="btn-sm relative rounded-full bg-gray-800/40 px-2.5 py-0.5 text-xs font-normal before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-transparent before:[background:linear-gradient(to_bottom,--theme(--color-gray-700/.15),--theme(--color-gray-700/.5))_border-box] before:[mask-composite:exclude_!important] before:[mask:linear-gradient(white_0_0)_padding-box,_linear-gradient(white_0_0)]">
-                      <span className="bg-linear-to-r from-indigo-500 to-indigo-200 bg-clip-text text-transparent">
-                        03 · Improve without regressions
-                      </span>
-                    </span>
-                  </div>
-                  <p className="text-indigo-200/65">
-                    Corrections from your human review queue immediately improve
-                    that exact customer slice—fixing Customer A never silently
-                    breaks Customer B.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Spotlight>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* How It Works */}
+      <section id="how-it-works" className="relative py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="border-t border-white/10 pt-16 md:pt-20">
+            <div className="mx-auto max-w-3xl pb-12 text-center md:pb-16">
+              <p className="mb-3 text-sm font-medium text-indigo-400">
+                How It Works
+              </p>
+              <h2 className="bg-linear-to-b from-white to-indigo-200 bg-clip-text pb-4 font-nacelle text-3xl font-semibold text-transparent md:text-4xl">
+                From brittle prompts to custom models in three steps
+              </h2>
+              <p className="text-lg text-gray-300">
+                Kordus automates custom model building so any engineering team
+                can deploy high-accuracy, specialized AI without managing
+                training pipelines or GPUs.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {/* Card 1 */}
+              <div className="rounded-2xl border border-white/10 bg-gray-900/60 p-7 transition hover:border-indigo-400/40">
+                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/15 font-mono text-sm font-semibold text-indigo-300">
+                  01
+                </div>
+                <h3 className="mb-2.5 font-nacelle text-lg font-semibold text-white">
+                  Define your task and rules
+                </h3>
+                <p className="text-sm leading-relaxed text-gray-300">
+                  Share your task requirements, business logic, and examples of
+                  what accurate output looks like—for one workflow or hundreds
+                  of customer variations.
+                </p>
+              </div>
+
+              {/* Card 2 */}
+              <div className="rounded-2xl border border-white/10 bg-gray-900/60 p-7 transition hover:border-indigo-400/40">
+                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/15 font-mono text-sm font-semibold text-indigo-300">
+                  02
+                </div>
+                <h3 className="mb-2.5 font-nacelle text-lg font-semibold text-white">
+                  Compile dedicated custom models
+                </h3>
+                <p className="text-sm leading-relaxed text-gray-300">
+                  Kordus automatically compiles your rules and examples into
+                  lightweight, specialized models—hosted and ready behind a
+                  simple API.
+                </p>
+              </div>
+
+              {/* Card 3 */}
+              <div className="rounded-2xl border border-white/10 bg-gray-900/60 p-7 transition hover:border-indigo-400/40">
+                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/15 font-mono text-sm font-semibold text-indigo-300">
+                  03
+                </div>
+                <h3 className="mb-2.5 font-nacelle text-lg font-semibold text-white">
+                  Improve continuously to 99%+
+                </h3>
+                <p className="text-sm leading-relaxed text-gray-300">
+                  Whenever your team spots a mistake, that specific model learns
+                  from the correction immediately—pushing accuracy past 99%
+                  without breaking anything else.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
