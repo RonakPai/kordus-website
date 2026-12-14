@@ -18,9 +18,9 @@ const newsreader = Newsreader({
 });
 
 export const metadata = {
-  title: "Kordus",
+  title: "Kordus — A browser you can teach",
   description:
-    "Kordus works with AI teams to build custom models for the narrow, high-stakes work general models get wrong.",
+    "Kordus is a browser for small teams. Show it a routine task and it follows your steps. Pause, make corrections, or take over anytime.",
   icons: {
     icon: "/favicon.svg",
   },
